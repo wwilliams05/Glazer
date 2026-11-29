@@ -1,0 +1,167 @@
+{
+  "as_of": "2026-11-30T22:30:00Z",
+  "game_id": "0022600330",
+  "game_key": "2026-11-30_LAL_HOU",
+  "kind": "pregame",
+  "late": false,
+  "luka": {
+    "range": "Every number comes with a range of 80%, because a single guess hides how much a game can swing. Points 25.8 to 46.8, rebounds 4.9 to 12.1, assists 6.0 to 13.5.",
+    "tonight": {
+      "ast": "Assists: I've got 9.9, well above my 8.1 season average. Range is 6.0 to 13.5.",
+      "pts": "Big night coming on points. I'm at 36.1 against a 33.5 average, with a range of 25.8 to 46.8.",
+      "reb": "Rebounds: right around my usual at 8.4, range 4.9 to 12.1, season average 8.3."
+    },
+    "why": "If you want one reason: \"Points, last 10 games\". It's worth about 1.8 extra points."
+  },
+  "model_version": "m2",
+  "player": "Luka Dončić",
+  "schema_version": 1,
+  "stats": {
+    "ast": {
+      "baseline": 8.1,
+      "drivers": [],
+      "listed_strikes": {
+        "snapshot_at": "2026-11-30T22:23:00Z",
+        "strikes": [
+          30,
+          35,
+          40
+        ],
+        "venue": "kalshi"
+      },
+      "model_kind": "ridge",
+      "prediction": 9.9,
+      "range": {
+        "high": 13.5,
+        "level": 0.8,
+        "low": 6.0
+      },
+      "strike_probs": [
+        {
+          "p_at_least": 1.0,
+          "strike": 1
+        },
+        {
+          "p_at_least": 0.9,
+          "strike": 30
+        },
+        {
+          "p_at_least": 0.6826,
+          "strike": 34
+        },
+        {
+          "p_at_least": 0.5,
+          "strike": 36
+        },
+        {
+          "p_at_least": 0.2,
+          "strike": 40
+        },
+        {
+          "p_at_least": 0.01,
+          "strike": 47
+        }
+      ]
+    },
+    "pts": {
+      "baseline": 33.5,
+      "drivers": [
+        {
+          "effect": 1.84,
+          "feature": "pts_avg10",
+          "label": "Points, last 10 games",
+          "value": 1.2
+        }
+      ],
+      "listed_strikes": {
+        "snapshot_at": "2026-11-30T22:23:00Z",
+        "strikes": [
+          30,
+          35,
+          40
+        ],
+        "venue": "kalshi"
+      },
+      "model_kind": "ridge",
+      "prediction": 36.06,
+      "range": {
+        "high": 46.78,
+        "level": 0.8,
+        "low": 25.79
+      },
+      "strike_probs": [
+        {
+          "p_at_least": 1.0,
+          "strike": 1
+        },
+        {
+          "p_at_least": 0.9,
+          "strike": 30
+        },
+        {
+          "p_at_least": 0.6826,
+          "strike": 34
+        },
+        {
+          "p_at_least": 0.5,
+          "strike": 36
+        },
+        {
+          "p_at_least": 0.2,
+          "strike": 40
+        },
+        {
+          "p_at_least": 0.01,
+          "strike": 47
+        }
+      ]
+    },
+    "reb": {
+      "baseline": 8.3,
+      "drivers": [],
+      "listed_strikes": {
+        "snapshot_at": "2026-11-30T22:23:00Z",
+        "strikes": [
+          30,
+          35,
+          40
+        ],
+        "venue": "kalshi"
+      },
+      "model_kind": "ridge",
+      "prediction": 8.4,
+      "range": {
+        "high": 12.1,
+        "level": 0.8,
+        "low": 4.9
+      },
+      "strike_probs": [
+        {
+          "p_at_least": 1.0,
+          "strike": 1
+        },
+        {
+          "p_at_least": 0.9,
+          "strike": 30
+        },
+        {
+          "p_at_least": 0.6826,
+          "strike": 34
+        },
+        {
+          "p_at_least": 0.5,
+          "strike": 36
+        },
+        {
+          "p_at_least": 0.2,
+          "strike": 40
+        },
+        {
+          "p_at_least": 0.01,
+          "strike": 47
+        }
+      ]
+    }
+  },
+  "tip_off": "2026-12-01T00:30:00Z"
+}
