@@ -10,6 +10,7 @@ import contextlib
 import os
 import runpy
 import socket
+import subprocess
 import sys
 import time
 import traceback
@@ -35,6 +36,39 @@ def wait_for_network(timeout_s: float = NETWORK_WAIT_S, step_s: float = 10) -> b
             time.sleep(step_s)
 
 
+def _git(*args: str, timeout: float = 60) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+
+
+def sync_to_origin_main(log) -> None:
+    """In the detached "Glazer-main" checkout the scheduled tasks run from, move to the latest
+    origin/main before running, so only code that reached main ever publishes a receipt.
+
+    Does nothing in a normal working folder (a branch is checked out there). If the fetch fails,
+    run the last-fetched main and say so. If requirements.txt changed, reinstall into this
+    checkout's own .venv, because a new dependency arriving via main would otherwise break the task.
+    """
+    try:
+        if _git("symbolic-ref", "-q", "HEAD").returncode == 0:
+            return  # on a branch: a development folder, leave it alone
+        before = _git("show", "HEAD:requirements.txt").stdout
+        fetched = _git("fetch", "--quiet", "origin", "main")
+        if fetched.returncode != 0:
+            log.write(f"WARNING git fetch failed ({fetched.stderr.strip()[:200]}); running the last-fetched main\n")
+        elif (moved := _git("checkout", "--quiet", "--detach", "origin/main")).returncode != 0:
+            log.write(f"WARNING could not move to origin/main ({moved.stderr.strip()[:200]}); running what is checked out\n")
+        after = _git("show", "HEAD:requirements.txt").stdout
+        if after != before:
+            log.write("requirements.txt changed; installing\n")
+            pip = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=150)
+            if pip.returncode != 0:
+                log.write(f"WARNING pip install failed: {pip.stderr.strip()[-300:]}\n")
+        log.write(f"code: origin/main {_git('rev-parse', '--short', 'HEAD').stdout.strip()}\n")
+    except Exception as e:  # never stop the task over this: run what is there
+        log.write(f"WARNING could not sync to origin/main: {type(e).__name__}: {e}\n")
+
+
 def main() -> int:
     log_name, module, *args = sys.argv[1:]
     # When the task started, before the network wait: luka.model.predict sizes its catch-up
@@ -48,6 +82,7 @@ def main() -> int:
         if not wait_for_network():
             log.write(f"no network after {NETWORK_WAIT_S}s, skipped\nexit 1\n")
             return 1
+        sync_to_origin_main(log)
         with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
             sys.argv = [module, *args]
             try:
