@@ -306,6 +306,17 @@ def main() -> None:
         except Exception as e:  # the snapshots are already written; log the failure and exit 1
             print(f"ERROR prediction step: {type(e).__name__}: {e}")
             ok = False
+        # Publish receipts last, so a slow or failing export can never keep a snapshot or a
+        # prediction from being written. Imported here, after the quiet-day exit above, so a
+        # quiet run never loads it. export.run publishes whatever predictions are missing from
+        # the receipts branch (not just today's), so it runs even if predict.run failed.
+        try:
+            from luka.public import export
+
+            ok &= export.run(db, which=("pregame",))
+        except Exception as e:
+            print(f"ERROR export step: {type(e).__name__}: {e}")
+            ok = False
     sys.exit(0 if ok else 1)
 
 

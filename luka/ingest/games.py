@@ -184,6 +184,15 @@ def main() -> None:
         ok &= teams.run(db, seasons)
         ok &= schedule.run(db, seasons[0])
         ok &= score.run(db)
+        # Publish result.json for newly scored (or voided) games, after scoring, so the receipt
+        # branch only ever gets results that are already in the database.
+        try:
+            from luka.public import export
+
+            ok &= export.run(db, which=("result",))
+        except Exception as e:
+            print(f"ERROR export step: {type(e).__name__}: {e}")
+            ok = False
     sys.exit(0 if ok else 1)
 
 

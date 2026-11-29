@@ -108,3 +108,61 @@ def test_run_upserts_without_duplicates(db):
     assert db.games.find_one({"game_id": "0022600237"})["pts"] == 44
     assert db.players.count_documents({}) == 1
     assert db.raw_api_cache.count_documents({"source": "nba_api"}) == 2
+
+
+# ---- main --current: score, then export results (export regression contract) ---------------
+
+def _games_flow(monkeypatch, *, score=True, export=True):
+    import sys
+
+    import luka.db.client
+    from luka.ingest import games, schedule, teams
+    from luka.model import score as score_mod
+    from luka.public import export as export_mod
+
+    calls = []
+
+    def step(name, result):
+        def fn(*args, **kwargs):
+            calls.append((name, kwargs))
+            if isinstance(result, Exception):
+                raise result
+            return result
+        return fn
+
+    monkeypatch.setattr(sys, "argv", ["games", "--current"])
+    monkeypatch.setattr(luka.db.client, "get_db", lambda: "DB")
+    monkeypatch.setattr(games, "run", step("games", True))
+    monkeypatch.setattr(teams, "run", step("teams", True))
+    monkeypatch.setattr(schedule, "run", step("schedule", True))
+    monkeypatch.setattr(score_mod, "run", step("score", score))
+    monkeypatch.setattr(export_mod, "run", step("export", export))
+    with pytest.raises(SystemExit) as e:
+        games.main()
+    return calls, e.value.code
+
+
+def test_games_task_scores_before_exporting_results(monkeypatch):
+    calls, code = _games_flow(monkeypatch)
+    assert [c[0] for c in calls] == ["games", "teams", "schedule", "score", "export"] and code == 0
+    assert calls[-1][1] == {"which": ("result",)}
+
+
+def test_games_task_export_failure_exits_1(monkeypatch):
+    assert _games_flow(monkeypatch, export=False)[1] == 1
+    calls, code = _games_flow(monkeypatch, export=RuntimeError("boom"))
+    assert [c[0] for c in calls][-2:] == ["score", "export"] and code == 1
+
+
+def test_games_dry_run_never_exports(monkeypatch):
+    import sys
+
+    from luka.ingest import games
+    from luka.public import export as export_mod
+
+    monkeypatch.setattr(sys, "argv", ["games", "--current", "--dry-run"])
+    monkeypatch.setattr(games, "run", lambda *a, **k: True)
+    monkeypatch.setattr(export_mod, "run", lambda *a, **k: pytest.fail("export must not run in a dry run"))
+    with pytest.raises(SystemExit) as e:
+        games.main()
+    assert e.value.code == 0

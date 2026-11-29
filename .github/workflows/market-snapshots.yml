@@ -10,8 +10,9 @@ concurrency:
   group: market-snapshots
   cancel-in-progress: false
 
+# write: luka.public.export creates receipt files on the `receipts` branch with the built-in token.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   snapshot:
@@ -28,3 +29,4 @@ jobs:
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           MONGODB_DB: luka
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

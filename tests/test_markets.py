@@ -135,3 +135,70 @@ def test_snapshot_game_collects_luka_markets_from_both_venues():
 def test_snapshot_game_skips_after_tip_off():
     _, snaps, raw, _ = snapshot_game(FakeSession(_routes("2026-10-27T19:00:00Z")), GAME, NOW)
     assert snaps == [] and raw == []
+
+
+# ---- main(): the scheduled task's whole flow (export regression contract) -----------------
+
+def _main_flow(monkeypatch, *, quiet=None, snapshots=True, predict=True, export=True):
+    """Run the real markets.main() with every step replaced by a recorder. Returns (calls, exit code).
+
+    predict / export: True = ok, False = returns False, an Exception = raises.
+    """
+    import sys
+
+    import luka.db.client
+    from luka.model import predict as predict_mod
+    from luka.public import export as export_mod
+
+    calls = []
+
+    def step(name, result):
+        def fn(*args, **kwargs):
+            calls.append((name, kwargs))
+            if isinstance(result, Exception):
+                raise result
+            return result
+        return fn
+
+    monkeypatch.setattr(sys, "argv", ["markets"])
+    monkeypatch.setattr(luka.db.client, "get_db", lambda: "DB")
+    monkeypatch.setattr(markets, "quiet_until", lambda db, now: quiet)
+    monkeypatch.setattr(markets, "make_session", lambda: "SESSION")
+    monkeypatch.setattr(markets, "run", step("snapshots", snapshots))
+    monkeypatch.setattr(predict_mod, "run", step("predict", predict))
+    monkeypatch.setattr(export_mod, "run", step("export", export))
+    with pytest.raises(SystemExit) as e:
+        markets.main()
+    return calls, e.value.code
+
+
+def test_main_runs_snapshots_then_predict_then_export(monkeypatch):
+    calls, code = _main_flow(monkeypatch)
+    assert [c[0] for c in calls] == ["snapshots", "predict", "export"] and code == 0
+    assert calls[2][1] == {"which": ("pregame",)}
+
+
+def test_export_failure_exits_1_but_snapshots_and_predictions_already_ran(monkeypatch):
+    calls, code = _main_flow(monkeypatch, export=False)
+    assert [c[0] for c in calls] == ["snapshots", "predict", "export"] and code == 1
+
+
+def test_export_raising_exits_1_and_nothing_else_is_affected(monkeypatch, capsys):
+    calls, code = _main_flow(monkeypatch, export=RuntimeError("boom"))
+    assert [c[0] for c in calls] == ["snapshots", "predict", "export"] and code == 1
+    assert "ERROR export step" in capsys.readouterr().out
+
+
+def test_predict_failure_still_exports_receipts_for_earlier_predictions(monkeypatch):
+    calls, code = _main_flow(monkeypatch, predict=RuntimeError("boom"))
+    assert [c[0] for c in calls] == ["snapshots", "predict", "export"] and code == 1
+
+
+def test_snapshot_failure_still_predicts_and_exports(monkeypatch):
+    calls, code = _main_flow(monkeypatch, snapshots=False)
+    assert [c[0] for c in calls] == ["snapshots", "predict", "export"] and code == 1
+
+
+def test_quiet_day_exits_0_without_snapshots_predict_or_export(monkeypatch):
+    calls, code = _main_flow(monkeypatch, quiet=datetime(2026, 12, 3, tzinfo=timezone.utc))
+    assert calls == [] and code == 0
