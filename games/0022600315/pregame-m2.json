@@ -1,0 +1,598 @@
+{
+  "as_of": "2026-11-30T22:48:31Z",
+  "game_id": "0022600315",
+  "game_key": "2026-11-30_LAL_HOU",
+  "kind": "pregame",
+  "late": false,
+  "luka": {
+    "range": "Think of it as a range of 80%, not a promise. Points 25.3 to 46.2, rebounds 3.1 to 10.5, assists 3.1 to 11.8.",
+    "tonight": {
+      "ast": "Nothing special on assists. I've got 7.3 and a range of 3.1 to 11.8.",
+      "pts": "Points: right around my usual at 35.5, range 25.3 to 46.2, season average 36.4.",
+      "reb": "I'm not leaning on rebounds: 6.6 sits next to my 6.6 average. Range 3.1 to 10.5."
+    },
+    "why": "The biggest drag on points is \"Points, season average\", which takes off about 2.2."
+  },
+  "model_version": "m2",
+  "player": "Luka Dončić",
+  "schema_version": 1,
+  "stats": {
+    "ast": {
+      "baseline": 7.61,
+      "drivers": [
+        {
+          "effect": 0.07,
+          "feature": "reb_season",
+          "label": "Rebounds, season average",
+          "value": 6.611
+        },
+        {
+          "effect": -0.05,
+          "feature": "n_rotation_out",
+          "label": "Rotation teammates out",
+          "value": 0.0
+        }
+      ],
+      "listed_strikes": {
+        "snapshot_at": "2026-11-30T22:48:21Z",
+        "strikes": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "venue": "kalshi"
+      },
+      "model_kind": "ridge",
+      "prediction": 7.35,
+      "range": {
+        "high": 11.76,
+        "level": 0.8,
+        "low": 3.1
+      },
+      "strike_probs": [
+        {
+          "p_at_least": 0.9898,
+          "strike": 1
+        },
+        {
+          "p_at_least": 0.9625,
+          "strike": 2
+        },
+        {
+          "p_at_least": 0.9283,
+          "strike": 3
+        },
+        {
+          "p_at_least": 0.8635,
+          "strike": 4
+        },
+        {
+          "p_at_least": 0.7816,
+          "strike": 5
+        },
+        {
+          "p_at_least": 0.6758,
+          "strike": 6
+        },
+        {
+          "p_at_least": 0.5802,
+          "strike": 7
+        },
+        {
+          "p_at_least": 0.4573,
+          "strike": 8
+        },
+        {
+          "p_at_least": 0.3345,
+          "strike": 9
+        },
+        {
+          "p_at_least": 0.2082,
+          "strike": 10
+        },
+        {
+          "p_at_least": 0.1604,
+          "strike": 11
+        },
+        {
+          "p_at_least": 0.1126,
+          "strike": 12
+        },
+        {
+          "p_at_least": 0.0751,
+          "strike": 13
+        },
+        {
+          "p_at_least": 0.0512,
+          "strike": 14
+        },
+        {
+          "p_at_least": 0.0205,
+          "strike": 15
+        },
+        {
+          "p_at_least": 0.0171,
+          "strike": 16
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 17
+        },
+        {
+          "p_at_least": 0.0,
+          "strike": 18
+        }
+      ]
+    },
+    "pts": {
+      "baseline": 36.39,
+      "drivers": [
+        {
+          "effect": -2.2,
+          "feature": "pts_season",
+          "label": "Points, season average",
+          "value": 36.389
+        },
+        {
+          "effect": 1.18,
+          "feature": "reb_avg10",
+          "label": "Rebounds, last 10 games",
+          "value": 5.4
+        },
+        {
+          "effect": -0.28,
+          "feature": "ast_avg10",
+          "label": "Assists, last 10 games",
+          "value": 7.3
+        },
+        {
+          "effect": -0.15,
+          "feature": "rest_days",
+          "label": "Days of rest",
+          "value": 1.0
+        },
+        {
+          "effect": -0.12,
+          "feature": "reb_avg5",
+          "label": "Rebounds, last 5 games",
+          "value": 5.2
+        }
+      ],
+      "listed_strikes": {
+        "snapshot_at": "2026-11-30T22:48:21Z",
+        "strikes": [
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "venue": "kalshi"
+      },
+      "model_kind": "gbm",
+      "prediction": 35.52,
+      "range": {
+        "high": 46.24,
+        "level": 0.8,
+        "low": 25.26
+      },
+      "strike_probs": [
+        {
+          "p_at_least": 1.0,
+          "strike": 1
+        },
+        {
+          "p_at_least": 1.0,
+          "strike": 2
+        },
+        {
+          "p_at_least": 1.0,
+          "strike": 3
+        },
+        {
+          "p_at_least": 1.0,
+          "strike": 4
+        },
+        {
+          "p_at_least": 1.0,
+          "strike": 5
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 6
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 7
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 8
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 9
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 10
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 11
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 12
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 13
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 14
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 15
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 16
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 17
+        },
+        {
+          "p_at_least": 0.9966,
+          "strike": 18
+        },
+        {
+          "p_at_least": 0.9932,
+          "strike": 19
+        },
+        {
+          "p_at_least": 0.9863,
+          "strike": 20
+        },
+        {
+          "p_at_least": 0.9761,
+          "strike": 21
+        },
+        {
+          "p_at_least": 0.959,
+          "strike": 22
+        },
+        {
+          "p_at_least": 0.942,
+          "strike": 23
+        },
+        {
+          "p_at_least": 0.9283,
+          "strike": 24
+        },
+        {
+          "p_at_least": 0.9113,
+          "strike": 25
+        },
+        {
+          "p_at_least": 0.8976,
+          "strike": 26
+        },
+        {
+          "p_at_least": 0.8771,
+          "strike": 27
+        },
+        {
+          "p_at_least": 0.8635,
+          "strike": 28
+        },
+        {
+          "p_at_least": 0.8396,
+          "strike": 29
+        },
+        {
+          "p_at_least": 0.8089,
+          "strike": 30
+        },
+        {
+          "p_at_least": 0.785,
+          "strike": 31
+        },
+        {
+          "p_at_least": 0.7543,
+          "strike": 32
+        },
+        {
+          "p_at_least": 0.6997,
+          "strike": 33
+        },
+        {
+          "p_at_least": 0.6587,
+          "strike": 34
+        },
+        {
+          "p_at_least": 0.6109,
+          "strike": 35
+        },
+        {
+          "p_at_least": 0.5427,
+          "strike": 36
+        },
+        {
+          "p_at_least": 0.4949,
+          "strike": 37
+        },
+        {
+          "p_at_least": 0.4232,
+          "strike": 38
+        },
+        {
+          "p_at_least": 0.3857,
+          "strike": 39
+        },
+        {
+          "p_at_least": 0.3208,
+          "strike": 40
+        },
+        {
+          "p_at_least": 0.2799,
+          "strike": 41
+        },
+        {
+          "p_at_least": 0.2594,
+          "strike": 42
+        },
+        {
+          "p_at_least": 0.2116,
+          "strike": 43
+        },
+        {
+          "p_at_least": 0.1775,
+          "strike": 44
+        },
+        {
+          "p_at_least": 0.1502,
+          "strike": 45
+        },
+        {
+          "p_at_least": 0.1195,
+          "strike": 46
+        },
+        {
+          "p_at_least": 0.0956,
+          "strike": 47
+        },
+        {
+          "p_at_least": 0.0853,
+          "strike": 48
+        },
+        {
+          "p_at_least": 0.0717,
+          "strike": 49
+        },
+        {
+          "p_at_least": 0.058,
+          "strike": 50
+        },
+        {
+          "p_at_least": 0.0444,
+          "strike": 51
+        },
+        {
+          "p_at_least": 0.0341,
+          "strike": 52
+        },
+        {
+          "p_at_least": 0.0341,
+          "strike": 53
+        },
+        {
+          "p_at_least": 0.0307,
+          "strike": 54
+        },
+        {
+          "p_at_least": 0.0239,
+          "strike": 55
+        },
+        {
+          "p_at_least": 0.0239,
+          "strike": 56
+        },
+        {
+          "p_at_least": 0.0171,
+          "strike": 57
+        },
+        {
+          "p_at_least": 0.0137,
+          "strike": 58
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 59
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 60
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 61
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 62
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 63
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 64
+        },
+        {
+          "p_at_least": 0.0068,
+          "strike": 65
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 66
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 67
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 68
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 69
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 70
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 71
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 72
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 73
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 74
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 75
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 76
+        },
+        {
+          "p_at_least": 0.0,
+          "strike": 77
+        }
+      ]
+    },
+    "reb": {
+      "baseline": 6.61,
+      "drivers": [],
+      "listed_strikes": {
+        "snapshot_at": "2026-11-30T22:48:21Z",
+        "strikes": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "venue": "kalshi"
+      },
+      "model_kind": "baseline",
+      "prediction": 6.61,
+      "range": {
+        "high": 10.48,
+        "level": 0.8,
+        "low": 3.07
+      },
+      "strike_probs": [
+        {
+          "p_at_least": 0.9761,
+          "strike": 1
+        },
+        {
+          "p_at_least": 0.9556,
+          "strike": 2
+        },
+        {
+          "p_at_least": 0.9113,
+          "strike": 3
+        },
+        {
+          "p_at_least": 0.8601,
+          "strike": 4
+        },
+        {
+          "p_at_least": 0.7474,
+          "strike": 5
+        },
+        {
+          "p_at_least": 0.6587,
+          "strike": 6
+        },
+        {
+          "p_at_least": 0.5222,
+          "strike": 7
+        },
+        {
+          "p_at_least": 0.3823,
+          "strike": 8
+        },
+        {
+          "p_at_least": 0.2696,
+          "strike": 9
+        },
+        {
+          "p_at_least": 0.1775,
+          "strike": 10
+        },
+        {
+          "p_at_least": 0.099,
+          "strike": 11
+        },
+        {
+          "p_at_least": 0.0546,
+          "strike": 12
+        },
+        {
+          "p_at_least": 0.0375,
+          "strike": 13
+        },
+        {
+          "p_at_least": 0.0137,
+          "strike": 14
+        },
+        {
+          "p_at_least": 0.0102,
+          "strike": 15
+        },
+        {
+          "p_at_least": 0.0102,
+          "strike": 16
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 17
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 18
+        },
+        {
+          "p_at_least": 0.0034,
+          "strike": 19
+        },
+        {
+          "p_at_least": 0.0,
+          "strike": 20
+        }
+      ]
+    }
+  },
+  "tip_off": "2026-12-01T00:30:00Z"
+}
