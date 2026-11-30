@@ -1,0 +1,16 @@
+{
+  "games": [
+    {
+      "files": [
+        "games/0022600315/pregame-m2.json",
+        "games/0022600315/pregame-m2.json.ots",
+        "games/0022600315/pregame-m3.json",
+        "games/0022600315/pregame-m3.json.ots"
+      ],
+      "game_id": "0022600315",
+      "game_key": "2026-11-30_LAL_HOU",
+      "tip_off": "2026-12-01T00:30:00Z"
+    }
+  ],
+  "schema_version": 1
+}
