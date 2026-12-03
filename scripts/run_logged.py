@@ -23,6 +23,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NETWORK_PROBE_HOST = "api.elections.kalshi.com"
 NETWORK_WAIT_S = 180
 
+# pythonw has no console, so on Windows each console program it starts (git, pip) would
+# open a window of its own. This flag stops that; it is 0 (no effect) on other systems.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
 
 def wait_for_network(timeout_s: float = NETWORK_WAIT_S, step_s: float = 10) -> bool:
     deadline = time.monotonic() + timeout_s
@@ -37,7 +41,8 @@ def wait_for_network(timeout_s: float = NETWORK_WAIT_S, step_s: float = 10) -> b
 
 
 def _git(*args: str, timeout: float = 60) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout,
+                          creationflags=NO_WINDOW)
 
 
 def sync_to_origin_main(log) -> None:
@@ -61,7 +66,7 @@ def sync_to_origin_main(log) -> None:
         if after != before:
             log.write("requirements.txt changed; installing\n")
             pip = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"],
-                                 cwd=ROOT, capture_output=True, text=True, timeout=150)
+                                 cwd=ROOT, capture_output=True, text=True, timeout=150, creationflags=NO_WINDOW)
             if pip.returncode != 0:
                 log.write(f"WARNING pip install failed: {pip.stderr.strip()[-300:]}\n")
         log.write(f"code: origin/main {_git('rev-parse', '--short', 'HEAD').stdout.strip()}\n")

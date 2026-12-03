@@ -396,15 +396,17 @@ def _load_current_season(db, timeout_s: float) -> bool:
     """
     import subprocess
 
+    no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # see scripts/run_logged.py
     child = subprocess.Popen(
-        [sys.executable, "-m", "luka.ingest.games", "--current"], cwd=ROOT,
+        [sys.executable, "-m", "luka.ingest.games", "--current"], cwd=ROOT, creationflags=no_window,
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     try:
         out, err = child.communicate(timeout=timeout_s)
     except subprocess.TimeoutExpired:
         if os.name == "nt":
-            killed = subprocess.run(["taskkill", "/T", "/F", "/PID", str(child.pid)], capture_output=True)
+            killed = subprocess.run(["taskkill", "/T", "/F", "/PID", str(child.pid)], capture_output=True,
+                                    creationflags=no_window)
             if killed.returncode != 0:
                 print(f"  taskkill exit {killed.returncode}; falling back to kill()")
         child.kill()  # no-op if taskkill already ended it
