@@ -1,0 +1,12 @@
+{
+  "game_id": "0022600365",
+  "game_key": "2026-12-14_NOP_LAL",
+  "kind": "result",
+  "luka": {
+    "void": "No grade for this one: luka didn't play. It doesn't count for or against me."
+  },
+  "schema_version": 1,
+  "tip_off": "2026-12-15T03:00:00Z",
+  "void": true,
+  "void_reason": "Luka didn't play"
+}
