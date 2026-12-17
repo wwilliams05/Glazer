@@ -23,6 +23,17 @@
       "game_id": "0022600365",
       "game_key": "2026-12-14_NOP_LAL",
       "tip_off": "2026-12-15T03:00:00Z"
+    },
+    {
+      "files": [
+        "games/0022600380/pregame-m2.json",
+        "games/0022600380/pregame-m2.json.ots",
+        "games/0022600380/pregame-m3.json",
+        "games/0022600380/pregame-m3.json.ots"
+      ],
+      "game_id": "0022600380",
+      "game_key": "2026-12-16_LAL_MIN",
+      "tip_off": "2026-12-17T02:30:00Z"
     }
   ],
   "schema_version": 1
