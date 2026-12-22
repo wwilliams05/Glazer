@@ -1,0 +1,69 @@
+{
+  "actual": {
+    "ast": 11.0,
+    "pts": 42.0,
+    "reb": 8.0
+  },
+  "game_id": "0022600393",
+  "game_key": "2026-12-18_LAL_MIN",
+  "kind": "result",
+  "models": {
+    "m2": {
+      "luka": {
+        "stats": {
+          "ast": "11 assists. I had 7.5 with a range of 3.3 to 11.9, so that one landed in it.",
+          "pts": "Points: I said 35.5, he had 42. That's inside my range of 25.2 to 46.2.",
+          "reb": "Rebounds came in at 8 against my 6.6, inside the 3.1 to 10.5 range."
+        },
+        "summary": "Score for the night: 3 of 3 numbers landed in range."
+      },
+      "stats": {
+        "ast": {
+          "error": 3.48,
+          "in_range": true,
+          "rps": 2.347
+        },
+        "pts": {
+          "error": 6.53,
+          "in_range": true,
+          "rps": 3.4769
+        },
+        "reb": {
+          "error": 1.36,
+          "in_range": true,
+          "rps": 0.9359
+        }
+      }
+    },
+    "m3": {
+      "luka": {
+        "stats": {
+          "ast": "Assists came in at 11 against my 7.6, inside the 3.5 to 12.0 range.",
+          "pts": "42 points. I had 34.5 with a range of 24.5 to 45.1, so that one landed in it.",
+          "reb": "Rebounds: I said 6.6, he had 8. That's inside my range of 2.9 to 10.6."
+        },
+        "summary": "Score for the night: 3 of 3 numbers landed in range."
+      },
+      "stats": {
+        "ast": {
+          "error": 3.37,
+          "in_range": true,
+          "rps": 2.228
+        },
+        "pts": {
+          "error": 7.48,
+          "in_range": true,
+          "rps": 4.1265
+        },
+        "reb": {
+          "error": 1.37,
+          "in_range": true,
+          "rps": 0.9498
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "tip_off": "2026-12-19T01:00:00Z",
+  "void": false
+}
